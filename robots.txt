@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://openspec-kr.github.io/sitemap.xml
