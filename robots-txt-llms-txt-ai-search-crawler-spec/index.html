@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>robots.txt AI 크롤러 허용 기준, 검색봇과 학습봇 분리 규칙표</title>
+  <meta name="description" content="robots.txt AI 크롤러 설정은 2026년 12월 RFC 9309 표준 기준 실시간 검색 인용봇과 학습 수집봇을 분리해야 노출 누락을 막습니다. OAI-SearchBot 허용 범위, llms.txt 규격, 차단 오류를 비교합니다.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="OpenSpec KR">
+  <meta property="og:title" content="robots.txt AI 크롤러 허용 기준, 검색봇과 학습봇 분리 규칙표">
+  <meta property="og:description" content="robots.txt AI 크롤러 설정은 2026년 12월 RFC 9309 표준 기준 실시간 검색 인용봇과 학습 수집봇을 분리해야 노출 누락을 막습니다. OAI-SearchBot 허용 범위, llms.txt 규격, 차단 오류를 비교합니다.">
+  <meta property="og:url" content="https://openspec-kr.github.io/robots-txt-llms-txt-ai-search-crawler-spec/">
+  <meta property="og:image" content="https://openspec-kr.github.io/gh02_01_thumb.jpg">
+  <link rel="canonical" href="https://openspec-kr.github.io/robots-txt-llms-txt-ai-search-crawler-spec/">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "robots.txt AI 크롤러 허용 기준, 검색봇과 학습봇 분리 규칙표", "description": "robots.txt AI 크롤러 설정은 2026년 12월 RFC 9309 표준 기준 실시간 검색 인용봇과 학습 수집봇을 분리해야 노출 누락을 막습니다. OAI-SearchBot 허용 범위, llms.txt 규격, 차단 오류를 비교합니다.", "image": ["https://openspec-kr.github.io/gh02_01_thumb.jpg"], "datePublished": "2026-12-17", "dateModified": "2026-12-17", "inLanguage": "ko-KR", "author": {"@type": "Organization", "name": "OpenSpec KR", "url": "https://openspec-kr.github.io/"}, "publisher": {"@type": "Organization", "name": "OpenSpec KR", "url": "https://openspec-kr.github.io/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://openspec-kr.github.io/robots-txt-llms-txt-ai-search-crawler-spec/"}}</script>
+  <style>
+    * { box-sizing: border-box; }
+    body { max-width: 820px; margin: 0 auto; padding: 28px 20px 72px; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif; line-height: 1.78; color: #17191C; background: #FCFBF9; word-break: keep-all; }
+    header.site-nav { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; margin-bottom: 28px; border-bottom: 1px solid #E5E7EB; font-size: 0.94rem; }
+    header.site-nav a { color: #111827; text-decoration: none; font-weight: 700; }
+    header.site-nav span { color: #6B7280; font-size: 0.86rem; }
+    h1 { font-size: 1.85rem; line-height: 1.34; margin: 0 0 18px; letter-spacing: -0.02em; color: #111827; }
+    h2 { font-size: 1.32rem; line-height: 1.4; margin-top: 40px; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid #E5E7EB; color: #111827; }
+    p { margin: 0 0 16px; }
+    table { width: 100%; border-collapse: collapse; margin: 22px 0; font-size: 0.95rem; background: #FFFFFF; }
+    th, td { border: 1px solid #D1D5DB; padding: 11px 13px; text-align: left; vertical-align: top; }
+    th { background: #F3F4F6; font-weight: 700; color: #111827; }
+    ul { margin: 14px 0 22px 20px; padding: 0; }
+    li { margin-bottom: 10px; }
+    figure { margin: 26px 0; }
+    figure img { width: 100%; max-width: 680px; height: auto; display: block; margin: 0 auto; border: 1px solid #E5E7EB; border-radius: 6px; }
+    footer.site-footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid #E5E7EB; font-size: 0.86rem; color: #6B7280; }
+  </style>
+</head>
+<body>
+  <header class="site-nav">
+    <a href="/">OpenSpec KR</a>
+    <span>오픈 기술 스펙 · 공공 기준표 아카이브</span>
+  </header>
+  <main>
+<h1>robots.txt AI 크롤러 허용 기준, 검색봇과 학습봇 분리 규칙표</h1>
+<figure><img src="/gh02_01_thumb.jpg" alt="robots.txt에서 AI 검색 인용봇과 학습 수집봇을 분리 설정하는 기준을 정리한 대표 썸네일" width="1200" height="1200"></figure>
+<p>robots.txt AI 크롤러 설계의 핵심은 2026년 12월 IETF RFC 9309 표준 기준 <strong>실시간 출처 링크를 노출하는 검색 인용봇(OAI-SearchBot·PerplexityBot)은 허용(Allow)하고 원문 학습 전용 수집봇(GPTBot·CCBot)만 목적에 따라 선택 분리</strong>하는 것입니다. 전체 와일드카드 차단 한 줄로 인해 정상 검색엔진 색인까지 동반 탈락하는 사고가 빈번하므로 에이전트별 정밀 분기가 필수입니다.</p>
+<p>보안을 강화하겠다며 루트 경로에 무분별한 차단 규칙을 넣었다가 구글 웹 검색과 AI 답변 출처 카드에서 사이트가 한꺼번에 사라지는 운영 실수가 자주 발생합니다. 주요 크롤러 에이전트 명칭별 실제 역할과 권장 제어 방식을 첫 기준표에서 대조합니다.</p>
+<table>
+  <thead>
+    <tr><th>크롤러 User-Agent</th><th>운영 주체 및 구분</th><th>주요 수집 목적</th><th>일반 공개 문서 권장 설정</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Googlebot / Yeti / Bingbot</td><td>구글 · 네이버 · 빙</td><td>전통 웹 검색 색인 및 요약</td><td>Allow: / (필수 허용)</td></tr>
+    <tr><td>OAI-SearchBot / PerplexityBot</td><td>OpenAI · Perplexity</td><td>실시간 AI 검색 답변 및 출처 링크</td><td>Allow: / (인용 유입 확보)</td></tr>
+    <tr><td>GPTBot / Google-Extended</td><td>OpenAI · Google</td><td>차세대 언어모델 사전 학습 제어</td><td>정책에 따라 Allow 또는 Disallow</td></tr>
+    <tr><td>Bytespider / 과도한 스크래퍼</td><td>비표준 대량 수집 봇</td><td>고빈도 크롤링으로 서버 부하 유발</td><td>Disallow: / 또는 요청 제한</td></tr>
+  </tbody>
+</table>
+<p>위 비교표에서 확인되듯 <strong>Google-Extended</strong>를 차단하더라도 일반 구글 통합검색(Googlebot) 순위에는 불이익이 없으며, 반대로 <strong>OAI-SearchBot</strong>까지 막아버리면 대화형 검색 답변의 클릭 가능한 출처 카드에서 완전히 제외됩니다. 방송미디어통신위원회 및 한국인터넷진흥원 웹 운영 보안 안내에서도 공개 영역과 관리자 비공개 경로의 명확한 분리를 기본 원칙으로 제시합니다.</p>
+
+<h2>검색 인용봇과 모델 학습봇을 한 줄로 묶어 차단하면 왜 유입 손실이 커질까요?</h2>
+<p>많은 웹마스터가 <strong>GPTBot</strong>과 <strong>OAI-SearchBot</strong>을 같은 봇으로 오해해 두 이름을 모두 차단 목록에 올립니다. 그러나 기술 명세상 GPTBot은 향후 파운데이션 모델 학습 코퍼스 구축용이고, OAI-SearchBot은 사용자 질문 시점에 웹 문서를 실시간 조회해 <strong>원문 하이퍼링크 카드를 띄워주는 검색 전용 크롤러</strong>입니다.</p>
+<p>또한 루트 파일은 HTTP 상태 코드가 <strong>200 OK</strong>이고 응답 콘텐츠 타입이 <strong>text/plain; charset=utf-8</strong>로 반환되어야 파서가 오류 없이 읽습니다. 만약 서버 장애로 5xx 에러가 연속 반환되면 크롤러가 임시 전체 차단으로 간주해 기존 색인 페이지 갱신까지 멈출 수 있습니다.</p>
+
+<figure><img src="/gh02_02_bot_compare.jpg" alt="AI 검색봇 허용과 검색엔진 필수 허용 및 학습봇 선택 분리를 비교한 3행 서브카드" width="1200" height="1200" loading="lazy"></figure>
+
+<h2>루트 경로의 llms.txt 문서는 어떤 구조로 작성해야 AI 인용 정확도가 높아질까요?</h2>
+<p>정적 문서 아카이브나 기술 가이드 사이트는 크롤링 허용 규칙을 넘어 루트 경로에 <strong>/llms.txt 마크다운 안내 파일</strong>을 함께 배치할 때 문서 구조 파악 속도가 훨씬 빨라집니다. 복잡한 내비게이션 메뉴와 푸터 잡음을 걷어내고 핵심 기준표 URL만 정제해 전달하기 때문입니다.</p>
+<ul>
+  <li><strong>H1 공식 사이트명 및 한 줄 요약 인용구:</strong> 첫 줄에 샵(#) 기호로 공식 명칭을 적고 바로 아래 인용 블록(&gt;)으로 아카이브가 다루는 핵심 기술 범위를 1문장으로 명시합니다.</li>
+  <li><strong>HTTP 200 실존 핵심 허브 링크만 수록:</strong> 깨진 404 주소나 리다이렉트 체인이 걸린 구형 경로를 빼고 현재 정상 응답하는 대표 기준표 문서만 주제별로 묶습니다.</li>
+  <li><strong>고정된 낡은 글 개수 표기 배제:</strong> 전체 문서 몇 편처럼 수동으로 적은 숫자는 신규 문서 추가 때마다 불일치를 일으키므로 동적 사이트맵 링크로 대체합니다.</li>
+  <li><strong>XML 사이트맵 위치 하단 병기:</strong> robots.txt 하단과 llms.txt 메타 섹션 양쪽에 정규 도메인 기준 sitemap.xml 절대 경로를 일관되게 적어 둡니다.</li>
+</ul>
+
+<h2>관리자 경로와 내부 검색 파라미터는 어디까지 막아야 크롤 버짓 낭비를 줄일까요?</h2>
+<p>모든 경로를 열어두는 것도 능사가 아닙니다. 정렬 순서나 검색어 쿼리가 무한히 조합되는 내부 검색 결과 URL이 그대로 열려 있으면 검색봇이 하루 할당량인 <strong>크롤 버짓(Crawl Budget)</strong>을 중복 빈 페이지에서 모두 소진해 정작 중요한 신규 본문을 수집하지 못합니다.</p>
+<table>
+  <thead>
+    <tr><th>대상 경로 유형</th><th>권장 robots.txt 지시어</th><th>함께 점검할 HTML 메타 태그</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>관리자 · 로그인 경로 (/admin/)</td><td>Disallow: /admin/</td><td>비밀번호 인증 및 X-Robots-Tag noindex 병행</td></tr>
+    <tr><td>내부 검색 결과 (?s= · ?q=)</td><td>Disallow: /*?s=</td><td>검색 결과 템플릿에 meta noindex 선언</td></tr>
+    <tr><td>CSS · JS · 본문 이미지 자산</td><td>Allow 유지 (차단 금지)</td><td>렌더링 차단 시 모바일 친화성 판정 급락 주의</td></tr>
+  </tbody>
+</table>
+<p>특히 과거 관행처럼 <strong>/assets/ 폴더나 .js, .css 정적 리소스</strong>를 Disallow로 막아버리면 구글 웹 렌더링 서비스(WRS)가 레이아웃 깨짐 페이지로 오판해 모바일 색인 품질 점수를 크게 깎으므로 정적 스타일과 이미지 경로는 항상 열어 두어야 합니다.</p>
+
+<h2>배포 직후 터미널에서 3분 안에 끝내는 표준 검증 체크리스트 4항목</h2>
+<p>설정을 수정해 서버나 정적 호스팅에 반영한 뒤에는 브라우저 눈대중 대신 아래 네 가지 기술 항목을 차례대로 검증합니다.</p>
+<ul>
+  <li><strong>루트 파일 용량 500KiB 이하 확인:</strong> RFC 9309 규격상 파서가 읽는 상한선(500KiB)을 넘지 않도록 불필요한 개별 URL 나열을 와일드카드 패턴으로 압축합니다.</li>
+  <li><strong>UTF-8 BOM 없는 순수 텍스트 인코딩:</strong> 윈도우 메모장 저장 시 파일 첫머리에 보이지 않는 BOM 바이트가 섞이면 첫 줄 User-agent 지시어가 무시되므로 UTF-8(No BOM)로 저장합니다.</li>
+  <li><strong>noindex 페이지의 성급한 Disallow 주의:</strong> 이미 색인된 페이지를 삭제하려고 robots.txt부터 막으면 봇이 페이지 안의 noindex 태그조차 읽지 못해 색인 제거가 오히려 늦어집니다.</li>
+  <li><strong>서치콘솔 및 웹마스터 테스터 교차 조회:</strong> 구글 서치콘솔 리포트와 네이버 서치어드바이저 수집 현황에서 차단 오탐 경고가 0건인지 배포 24시간 뒤 재확인합니다.</li>
+</ul>
+
+<figure><img src="/gh02_03_summary.jpg" alt="UTF-8 인코딩 확인과 noindex 순서 주의 및 llms.txt 유지 3원칙을 요약한 서브카드" width="1200" height="1200" loading="lazy"></figure>
+
+<h2>크롤러 제어 실무에서 자주 묻는 질문 3가지</h2>
+<p><strong>Q1. Disallow에 적어 둔 비공개 관리자 폴더 주소가 오히려 외부인에게 노출되지 않나요?</strong><br>robots.txt는 누구나 열람 가능한 공개 파일이므로 민감한 디렉토리 이름을 그대로 적는 것만으로 보안이 되지 않으며, 반드시 <strong>별도 서버 인증과 접근 제어</strong>를 걸어야 합니다.</p>
+<p><strong>Q2. Crawl-delay 지시어를 10초로 넣으면 모든 검색봇이 속도를 늦추나요?</strong><br>빙(Bingbot)과 일부 봇은 Crawl-delay 수치를 참고하지만 <strong>구글(Googlebot)은 해당 지시어를 공식 지원하지 않으므로</strong> 서버 부하 조절은 서치콘솔 크롤링 속도 설정이나 응답 캐싱으로 해결해야 합니다.</p>
+<p><strong>Q3. 서브도메인마다 robots.txt를 따로 만들어야 하나요?</strong><br>네, 프로토콜이나 서브도메인(예: docs.example.com과 www.example.com)이 다르면 완전히 별개 호스트로 취급되므로 각 서브도메인 루트마다 독립된 파일을 두어야 적용됩니다. (확인 기준: 2026년 12월 IETF RFC 9309 표준 · 한국인터넷진흥원 웹 운영 가이드 · 방송미디어통신위원회 기준)</p>
+  </main>
+  <footer class="site-footer">
+    <p>OpenSpec KR · 오픈 기술 스펙 및 공공 생활 기준표 레퍼런스 아카이브 · <a href="/">전체 기준표 목록</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/llms.txt">llms.txt</a></p>
+  </footer>
+</body>
+</html>
