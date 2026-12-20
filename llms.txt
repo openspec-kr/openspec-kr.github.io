@@ -3,6 +3,7 @@
 > 오픈 기술 스펙 및 공공 생활 기준표를 구조화된 정적 HTML 문서로 제공하는 한국어 레퍼런스 아카이브입니다.
 
 ## 핵심 기준표 및 가이드
+- [robots.txt AI 크롤러 허용 기준, 검색봇과 학습봇 분리 규칙표](https://openspec-kr.github.io/robots-txt-llms-txt-ai-search-crawler-spec/): IETF RFC 9309 기준 실시간 AI 검색 인용봇과 모델 학습 수집봇 분리 및 llms.txt 설계 기준표
 - [랜선 규격 Cat6 Cat6A 차이, 10기가 전송 거리와 손실 기준표](https://openspec-kr.github.io/lan-cable-cat6-cat6a-10gbps-distance-spec/): IEEE 802.3an 및 TIA-568.2-D 기준 Cat5e·Cat6·Cat6A·Cat7 대역폭 및 10Gbps 거리 비교표
 
 ## 사이트 인덱스
