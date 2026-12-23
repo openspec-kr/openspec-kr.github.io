@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>공유기 게스트 와이파이 AP 격리 기준, 내부망 NAS·프린터 접근 차단표</title>
+  <meta name="description" content="공유기 게스트 와이파이 보안 설정은 2026년 12월 KISA 무선랜 가이드 기준 내부 사설망 접근 차단(AP Isolation) 활성화 여부에 따라 보호 범위가 갈립니다. 서브넷 분리, 포트포워딩 노출, IoT 격리 기준을 비교합니다.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="OpenSpec KR">
+  <meta property="og:title" content="공유기 게스트 와이파이 AP 격리 기준, 내부망 NAS·프린터 접근 차단표">
+  <meta property="og:description" content="공유기 게스트 와이파이 보안 설정은 2026년 12월 KISA 무선랜 가이드 기준 내부 사설망 접근 차단(AP Isolation) 활성화 여부에 따라 보호 범위가 갈립니다. 서브넷 분리, 포트포워딩 노출, IoT 격리 기준을 비교합니다.">
+  <meta property="og:url" content="https://openspec-kr.github.io/guest-wifi-ap-isolation-nas-lan-security-spec/">
+  <meta property="og:image" content="https://openspec-kr.github.io/gh03_01_thumb.jpg">
+  <link rel="canonical" href="https://openspec-kr.github.io/guest-wifi-ap-isolation-nas-lan-security-spec/">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "공유기 게스트 와이파이 AP 격리 기준, 내부망 NAS·프린터 접근 차단표", "description": "공유기 게스트 와이파이 보안 설정은 2026년 12월 KISA 무선랜 가이드 기준 내부 사설망 접근 차단(AP Isolation) 활성화 여부에 따라 보호 범위가 갈립니다. 서브넷 분리, 포트포워딩 노출, IoT 격리 기준을 비교합니다.", "image": ["https://openspec-kr.github.io/gh03_01_thumb.jpg"], "datePublished": "2026-12-23", "dateModified": "2026-12-23", "inLanguage": "ko-KR", "author": {"@type": "Organization", "name": "OpenSpec KR", "url": "https://openspec-kr.github.io/"}, "publisher": {"@type": "Organization", "name": "OpenSpec KR", "url": "https://openspec-kr.github.io/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://openspec-kr.github.io/guest-wifi-ap-isolation-nas-lan-security-spec/"}}</script>
+  <style>
+    * { box-sizing: border-box; }
+    body { max-width: 780px; margin: 0 auto; padding: 28px 20px 76px; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif; font-size: 16.5px; line-height: 1.85; color: #1e293b; background: #fcfbf9; word-break: keep-all; }
+    header.site-nav { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; margin-bottom: 28px; border-bottom: 1px solid #e2e8f0; font-size: 0.94rem; }
+    header.site-nav a { color: #0f172a; text-decoration: none; font-weight: 700; }
+    header.site-nav span { color: #64748b; font-size: 0.86rem; }
+    h1 { font-size: 1.9rem; line-height: 1.35; margin: 0 0 22px; letter-spacing: -0.02em; color: #0f172a; font-weight: 800; }
+    h2 { font-size: 1.35rem; line-height: 1.42; margin-top: 46px; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0; color: #0f172a; font-weight: 700; }
+    p { margin: 0 0 18px; }
+    a { color: #1d4ed8; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+    .lead-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 18px 20px; margin: 0 0 22px; }
+    .lead-box .lead-kicker { font-size: 13px; font-weight: 700; color: #1e40af; margin-bottom: 8px; }
+    .lead-box p { margin: 0; color: #0f172a; }
+    table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 0.95rem; line-height: 1.68; background: #ffffff; border: 1px solid #cbd5e1; }
+    th, td { border: 1px solid #e2e8f0; padding: 12px 14px; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 700; color: #0f172a; border-color: #cbd5e1; }
+    tbody tr:nth-child(even) td { background: #f8fafc; }
+    tbody td:first-child { font-weight: 700; color: #0f172a; }
+    ul { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px 22px 8px 38px; margin: 18px 0 28px; }
+    li { margin-bottom: 12px; line-height: 1.8; }
+    figure.card-fig { width: 100%; max-width: 640px; margin: 30px auto; }
+    figure.card-fig img { width: 100%; max-width: 640px; height: auto; display: block; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 12px; }
+    figure.card-fig figcaption { margin-top: 8px; font-size: 13.5px; color: #64748b; text-align: center; }
+    .qa-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px 18px; margin-bottom: 14px; }
+    .qa-card .qa-q { margin: 0 0 8px; color: #0f172a; font-size: 16px; }
+    .qa-card .qa-a { margin: 0; color: #334155; font-size: 15.5px; }
+    .source-box { background: #f1f5f9; border: 1px solid #dbe2ea; border-radius: 8px; padding: 12px 16px; margin-top: 28px; font-size: 13.5px; color: #475569; }
+    footer.site-footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid #e2e8f0; font-size: 0.86rem; color: #64748b; }
+  </style>
+</head>
+<body>
+  <header class="site-nav">
+    <a href="/">OpenSpec KR</a>
+    <span>오픈 기술 스펙 · 공공 기준표 아카이브</span>
+  </header>
+  <main>
+<h1>공유기 게스트 와이파이 AP 격리 기준, 내부망 NAS·프린터 접근 차단표</h1>
+<div class="lead-box"><div class="lead-kicker">핵심 기준 한눈에 보기</div><p>공유기 게스트 와이파이 보안 설계에서 2026년 12월 한국인터넷진흥원(KISA) 무선랜 보안 안내서 및 IEEE 802.11 표준 기준 가장 중요한 설정은 <strong>손님용 SSID 이름만 따로 만드는 것이 아니라 내부 사설망(LAN) 통신 허용 옵션을 끄고 클라이언트 간 직접 통신을 막는 AP 격리(Client Isolation)를 함께 켜는 것</strong>입니다. 비밀번호만 분리해 두고 내부 네트워크 접근 스위치를 열어 두면 방문자 스마트폰에서 가정용 NAS 공유폴더나 복합기 웹 관리창이 그대로 스캔됩니다.</p></div>
+<figure class="card-fig"><img src="/gh03_01_thumb.jpg" alt="공유기 게스트 와이파이 AP 격리와 내부망 NAS 및 프린터 접근 차단 기준을 정리한 대표 썸네일" width="1200" height="1200"><figcaption>▲ 공유기 게스트 와이파이 AP 격리(Client Isolation)와 내부망 NAS·프린터 접근 차단 핵심 기준</figcaption></figure>
+<p>소규모 사무실이나 가정에 방문객이 올 때마다 본래 쓰던 와이파이 암호를 알려주기가 찝찝해 게스트 네트워크를 켰는데도 네트워크 탐색기 창에 내부 PC 이름이 떠 당황하는 일이 적지 않습니다. 무선 연결 분리 방식별 실제 내부망 차단 수준을 첫 기술 기준표에서 대조합니다.</p>
+<table>
+  <thead>
+    <tr><th>무선망 분리 구성</th><th>IP 대역(Subnet) 구조</th><th>내부 NAS · PC 접근</th><th>권장 적용 대상</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>메인 SSID 공유 (단순 개방)</td><td>동일 대역 (192.168.0.x)</td><td>전면 허용 (파일·프린터 노출)</td><td>신뢰된 가족 · 사내 고정 단말</td></tr>
+    <tr><td>게스트 SSID + 내부망 허용 ON</td><td>동일 또는 브리지 대역</td><td>접근 가능 (격리 효과 없음)</td><td>무선 프린터 공유 필요 예외 구간</td></tr>
+    <tr><td>게스트 SSID + 내부망 차단(격리)</td><td>독립 가상 대역·L2 필터링</td><td>완전 차단 (인터넷 WAN만 허용)</td><td>방문객 · 외주 단말 · 저가형 IoT</td></tr>
+    <tr><td>VLAN 태그 분리 (802.1Q)</td><td>물리·논리 서브넷 완전 분리</td><td>방화벽 ACL 정책별 정밀 통제</td><td>소호 사무실 · 서버·NAS 운영망</td></tr>
+  </tbody>
+</table>
+<p>위 기준표에서 확인되듯 게스트 기능이 제 역할을 하려면 무선 접속 단말에 할당되는 경로가 <strong>외부 인터넷 게이트웨이(WAN)로만 빠지고 내부 유선·무선 포트로는 라우팅되지 않아야</strong> 합니다. 국립전파연구원 및 한국인터넷진흥원 SOHO 공유기 보안 권고에서도 방문자 망과 업무·개인 저장장치 망의 논리적 분리를 기본 수칙으로 명시하고 있습니다.</p>
+
+<h2>게스트 네트워크의 내부 통신 차단을 켜면 어떤 프로토콜과 탐색 패킷이 막힐까요?</h2>
+<p>방문객 기기가 악성 앱에 감염되어 있을 때 가장 먼저 시도하는 동작이 동일 로컬 대역 안의 열린 포트를 훑는 <strong>수평 이동(Lateral Movement)</strong>입니다. 내부망 차단과 AP 격리가 정상 작동하면 아래 세 가지 로컬 탐색 경로가 계층별로 차단됩니다.</p>
+<ul>
+  <li><strong>SMB(445번 포트) 및 원격데스크톱(3389) 스캔 차단:</strong> 윈도우 공유 폴더나 시놀로지·큐냅 NAS의 로컬 IP를 직접 주소창에 입력해도 패킷이 드롭되어 로그인 시도 자체가 불가능해집니다.</li>
+  <li><strong>mDNS · SSDP 멀티캐스트 장비 노출 억제:</strong> 스마트 TV 화면 미러링(Chromecast·AirPlay)이나 네트워크 스피커, 무선 복합기가 방문자 휴대폰 목록에 자동 팝업되는 현상을 막습니다.</li>
+  <li><strong>접속자 상호 간 AP Isolation 방어:</strong> 카페나 회의실처럼 게스트 와이파이에 여러 방문자가 동시에 붙어 있을 때 방문자 A의 단말이 방문자 B의 단말에 ARP 스푸핑이나 포트 스캔을 거는 행위까지 차단합니다.</li>
+</ul>
+
+<figure class="card-fig"><img src="/gh03_02_isolation_compare.jpg" alt="게스트 와이파이 내부망 차단 활성화와 허용 시 노출 위험 및 IoT 격리 효과를 비교한 3행 서브카드" width="1200" height="1200" loading="lazy"><figcaption>▲ 게스트 SSID 내부망 차단 ON/OFF 및 2.4GHz IoT 분리 설정별 보호 수준 비교</figcaption></figure>
+
+<h2>스마트 플러그와 로봇청소기 같은 IoT 가전을 왜 게스트 망으로 빼두는 것이 안전할까요?</h2>
+<p>펌웨어 보안 업데이트가 몇 년째 끊긴 저가형 스마트 전구, 무선 IP 카메라, 로봇청소기를 메인 PC·NAS와 같은 와이파이에 묶어 두면 해당 IoT 기기가 외부 침입의 <strong>우회 거점</strong>이 되기 쉽습니다. 대부분의 스마트홈 가전은 집 안 PC와 직접 통신할 필요 없이 제조사 외부 클라우드 서버와 인터넷만 연결되면 정상 작동합니다.</p>
+<p>따라서 2.4GHz 대역에 별도의 <strong>IoT·방문자 전용 격리 SSID</strong>를 열어 내부망 접근 차단 옵션을 켜 두고 가전을 연결하면, 설령 가전 하나가 취약점에 노출되더라도 메인 PC와 가족 사진이 담긴 NAS까지는 피해가 번지지 않습니다. 국내 주요 공유기 제조사별 실제 관리자 메뉴 위치와 방문자 단말의 로컬 기기 도달 범위 검증 시나리오는 <a href="https://clickmaket.co.kr/guest-wifi-local-network-access/?utm_source=github_pages&utm_medium=web20&utm_campaign=c1_tech&utm_content=guest_wifi_vlan_isolation">공유기 게스트 와이파이 내부망 기기 접근 범위와 차단 설정 가이드</a>에서도 상세 설정 예시로 대조할 수 있습니다.</p>
+
+<h2>내부망 차단을 켰는데도 외부에서 NAS나 공유기 설정창이 뚫리는 예외 구멍은 무엇일까요?</h2>
+<p>로컬 사설 IP 접근을 막았더라도 공유기의 <strong>공인 IP(WAN) 쪽 대문</strong>이 열려 있으면 게스트 와이파이 사용자가 외부 인터넷 경로로 우회해 다시 집 안 장비에 들어올 수 있습니다. 함께 잠가야 할 세 가지 보안 구멍을 아래 표로 점검합니다.</p>
+<table>
+  <thead>
+    <tr><th>우회 노출 항목</th><th>발생 원인</th><th>권장 보안 잠금 값</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>공유기 원격 관리 포트 열림</td><td>외부 접속용 HTTP/HTTPS 관리 허용</td><td>원격 관리 비활성화 및 기본 관리자 암호 변경</td></tr>
+    <tr><td>UPnP 자동 포트포워딩</td><td>앱·장비가 임의로 외부 포트를 개방</td><td>불필요 시 UPnP OFF · 필수 포트만 수동 지정</td></tr>
+    <tr><td>WPA2/WPA3 약한 암호·무암호</td><td>게스트 망을 암호 없는 개방형으로 운영</td><td>최소 WPA2-PSK(AES) 또는 WPA3 독립 암호 부여</td></tr>
+  </tbody>
+</table>
+<p>표에서 보듯 손님 편의를 위해 게스트 와이파이 비밀번호를 아예 없애버리면 건물 밖 행인이나 주변 차량에서도 무선 구간 패킷 감청과 대역폭 점유가 가능해지므로 <strong>메인 암호와 다른 8자리 이상 간결한 전용 암호와 대역폭 제한(QoS)</strong>을 함께 거는 구성이 바람직합니다.</p>
+
+<h2>설정 저장 직후 스마트폰으로 2분 내 확인하는 격리 검증 체크리스트 4항목</h2>
+<p>관리자 페이지에서 체크박스만 누르고 끝내지 말고 스마트폰을 실제로 게스트 SSID에 연결한 뒤 아래 네 가지를 직접 확인합니다.</p>
+<ul>
+  <li><strong>공유기 게이트웨이 관리창 접속 차단 확인:</strong> 게스트 와이파이 상태에서 브라우저에 192.168.0.1 등 공유기 설정 주소를 쳤을 때 로그인 화면이 뜨지 않고 차단되는지 봅니다.</li>
+  <li><strong>내부 NAS · 프린터 사설 IP 핑 테스트:</strong> 메인 망에 물린 NAS나 프린터의 내부 IP 주소로 접속을 시도해 응답 시간 초과(Timeout)가 나는지 검증합니다.</li>
+  <li><strong>방문자 대역폭 상한(QoS) 20~50Mbps 지정:</strong> 한 명의 방문 단말이 대용량 클라우드 백업을 돌려 본래 업무·가정 회선이 느려지지 않도록 속도 상한을 둡니다.</li>
+  <li><strong>최신 보안 펌웨어 및 DNS 변조 방어 확인:</strong> 방송미디어통신위원회 및 한국인터넷진흥원 보안 공지에 맞춰 공유기 펌웨어를 최신 버전으로 유지하고 수동 DNS 변조 여부를 정기 확인합니다.</li>
+</ul>
+
+<figure class="card-fig"><img src="/gh03_03_summary.jpg" alt="AP 격리 활성화와 UPnP 원격관리 해제 및 전용 암호 QoS 적용 3원칙을 요약한 서브카드" width="1200" height="1200" loading="lazy"><figcaption>▲ 소호 사무실·가정용 공유기 게스트 무선망 보안 잠금 3원칙 요약</figcaption></figure>
+
+<h2>무선랜 분리 운영에서 자주 묻는 기술 질문 3가지</h2>
+<div class="qa-card"><p class="qa-q"><strong>Q1. 무선 확장기(증폭기)를 거쳐 나가는 게스트 와이파이도 내부망 차단이 그대로 유지되나요?</strong></p><p class="qa-a">동일 제조사의 이지메시(EasyMesh) 통합 제어 모드가 아닌 일반 타사 리피터 모드로 연결하면 격리 태그가 풀려 메인 망과 섞일 수 있으므로 확장기 연결 후 반드시 게이트웨이 접속 차단 테스트를 다시 수행해야 합니다.</p></div>
+<div class="qa-card"><p class="qa-q"><strong>Q2. 게스트 와이파이에서도 사무실 복합기 인쇄만 예외로 허용할 수 있나요?</strong></p><p class="qa-a">보급형 가정용 공유기는 전체 허용 또는 전체 차단만 지원하는 경우가 많으므로 특정 프린터 IP 1개만 예외로 열어야 하는 사무실은 <strong>VLAN 및 방화벽 ACL 규칙을 지원하는 유무선 라우터</strong>를 사용하는 편이 정확합니다.</p></div>
+<div class="qa-card"><p class="qa-q"><strong>Q3. 2.4GHz와 5GHz 게스트 망을 둘 다 열어 두어야 하나요?</strong></p><p class="qa-a">임시 방문자 스마트폰 웹서핑 용도라면 벽 투과율이 좋고 구형 단말·IoT 호환성이 높은 <strong>2.4GHz 게스트 SSID 1개만 대역폭 제한을 걸어 개방</strong>하고 5GHz 대역은 메인 업무·미디어 전용으로 비워두는 구성이 전파 간섭 관리에 효율적입니다.</p></div>
+<div class="source-box">확인 기준: 2026년 12월 한국인터넷진흥원 무선랜 보안 안내서 · IEEE 802.11 표준 · 국립전파연구원 · 방송미디어통신위원회 기준</div>
+  </main>
+  <footer class="site-footer">
+    <p>OpenSpec KR · 오픈 기술 스펙 및 공공 생활 기준표 레퍼런스 아카이브 · <a href="/">전체 기준표 목록</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/llms.txt">llms.txt</a></p>
+  </footer>
+</body>
+</html>
